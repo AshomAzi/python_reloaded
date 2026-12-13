@@ -11,7 +11,7 @@ if sys.argv[1].__contains__("."):
 else:
     sys.argv[1] += ".txt" 
 
-if sys.argv[1].__contains__("."):
+if sys.argv[2].__contains__("."):
     if not sys.argv[2].endswith(".txt"):
         print("Output File must be a .txt file")
         sys.exit(1)
@@ -22,3 +22,6 @@ else:
 with open(sys.argv[1], "r") as texts:
     for text in texts:
         print(text.strip())
+
+        with open(sys.argv[2], "a") as writer:
+            writer.write(text.strip()+"\n")
