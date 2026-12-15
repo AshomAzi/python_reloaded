@@ -42,8 +42,7 @@ def to_upper_nth_time(text):
 
     for i in range(len(new)):
         if i > 0 and i < len(new) and new[i].lower() == "(up,":
-            next_num = new[i+1][:-1]
-            print(next_num)
+            next_num = int(new[i+1][:-1])
             if next_num < len(new[:i]):
                 for j in range(int(next_num)):
                     new[i-1-j] = new[i-1-j].upper()
