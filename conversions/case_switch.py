@@ -30,9 +30,24 @@ def to_title(text):
     for i in range(len(new)):
         if i > 0 and i < len(new) and new[i] == "(cap)":
             new[i-1] = new[i-1].title()
-            print(new[i-1])
             new = new[:i] + new[i+1:]
 
     return " ".join(new)
 
-print(to_title("hello world (cap) this is a test (cap)"))
+
+
+
+def to_upper_nth_time(text):
+    new = text.split(" ")
+
+    for i in range(len(new)):
+        if i > 0 and i < len(new) and new[i].lower() == "(up,":
+            next_num = new[i+1][:-1]
+            print(next_num)
+            for j in range(int(next_num)):
+                new[i-1-j] = new[i-1-j].upper()
+            new = new[:i]+new[i+2:]
+
+    return " ".join(new)
+
+print(to_upper_nth_time("This is so exciting (up, 2)")) 
