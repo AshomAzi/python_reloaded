@@ -1,6 +1,6 @@
 import unittest
 
-from conversions.case_switch import to_upper, to_lower, to_upper_nth_time
+from conversions.case_switch import to_upper, to_lower, to_upper_nth_time, to_lower_nth_time
 
 class TestCaseSwitchFunction(unittest.TestCase):
 
@@ -19,3 +19,9 @@ class TestCaseSwitchFunction(unittest.TestCase):
         self.assertEqual(to_upper_nth_time("What an amazing day (up, 1)"), "What an amazing DAY")
         self.assertEqual(to_upper_nth_time("(up) see you soon"), "(up) see you soon" )
         self.assertEqual(to_upper_nth_time("Today ia a very bright (up, 10) day"), "Today ia a very bright (up, 10) day")
+
+    def test_to_lower_nth_time(self):
+        self.assertEqual(to_lower_nth_time("Today ia a VERY BRIGHT (low, 2) day"), "Today ia a very bright day")
+        self.assertEqual(to_lower_nth_time("What an amazing DAY (low, 1)"), "What an amazing day")
+        self.assertEqual(to_lower_nth_time("(low) see you soon"), "(low) see you soon" )
+        self.assertEqual(to_lower_nth_time("Today ia a very BRIGHT (low, 10) day"), "Today ia a very BRIGHT (low, 10) day")
