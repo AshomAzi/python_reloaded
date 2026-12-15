@@ -1,7 +1,7 @@
 
-def to_upper(test):
+def to_upper(text):
 
-    new = test.split(" ")
+    new = text.split(" ")
 
     for i in range(len(new)):
         if i > 0 and i < len(new) and new[i].lower() == "(up)":
@@ -11,3 +11,13 @@ def to_upper(test):
 
     return " ".join(new)
 
+def to_lower(text):
+
+    new = text.split(" ")
+
+    for i in range(len(new)):
+        if i > 0 and i < len(new) and new[i] == "(low)":
+            new[i-1] = new[i-1].lower()
+            new = new[:i]+new[i+1:]
+
+    return " ".join(new)
