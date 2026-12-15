@@ -50,4 +50,18 @@ def to_upper_nth_time(text):
 
     return " ".join(new)
 
-print(to_upper_nth_time("This is so exciting (up, 2)")) 
+
+
+def to_lower_nth_time(text):
+
+    new = text.split(" ")
+
+    for i in range(len(new)):
+        if i > 0 and i < len(new) and new[i] == "(low,":
+            next_num = new[i+1][:-1]
+            for j in range(int(next_num)):
+                new[i-1-j] = new[i-1-j].lower()
+            new = new[:i]+new[i+2:]
+    return " ".join(new)
+
+print(to_lower_nth_time("hello WORLD YEAH (low, 2)"))
