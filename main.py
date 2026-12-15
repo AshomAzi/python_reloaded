@@ -22,10 +22,14 @@ else:
     sys.argv[2] += ".txt"
  
 
-with open(sys.argv[1], "r") as texts:
-    for text in texts:
+try:
+    with open(sys.argv[1], "r") as texts:
+        for text in texts:
 
-        conveted_test = helper(text).strip()+"\n"
-        
-        with open(sys.argv[2], "a") as writer:
-            writer.write(conveted_test)
+            conveted_test = helper(text).strip()+"\n"
+
+            with open(sys.argv[2], "a") as writer:
+                writer.write(conveted_test)
+except FileNotFoundError:
+    print(f"File {sys.argv[1]} not found")
+    sys.exit(1)
