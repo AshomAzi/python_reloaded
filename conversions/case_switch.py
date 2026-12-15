@@ -44,10 +44,12 @@ def to_upper_nth_time(text):
         if i > 0 and i < len(new) and new[i].lower() == "(up,":
             next_num = new[i+1][:-1]
             print(next_num)
-            for j in range(int(next_num)):
-                new[i-1-j] = new[i-1-j].upper()
-            new = new[:i]+new[i+2:]
-
+            if next_num < len(new[:i]):
+                for j in range(int(next_num)):
+                    new[i-1-j] = new[i-1-j].upper()
+                new = new[:i]+new[i+2:]
+            else:
+                print("Error: Not enough words to convert to upper case.")
     return " ".join(new)
 
 
@@ -58,10 +60,13 @@ def to_lower_nth_time(text):
 
     for i in range(len(new)):
         if i > 0 and i < len(new) and new[i] == "(low,":
-            next_num = new[i+1][:-1]
-            for j in range(int(next_num)):
-                new[i-1-j] = new[i-1-j].lower()
-            new = new[:i]+new[i+2:]
+            next_num = int(new[i+1][:-1])
+            if next_num < len(new[:i]):
+                for j in range(next_num):
+                    new[i-1-j] = new[i-1-j].lower()
+                new = new[:i]+new[i+2:]
+            else:
+                print("Error: Not enough words to convert to lower case.")
     return " ".join(new)
 
-print(to_lower_nth_time("hello WORLD YEAH (low, 2)"))
+print(to_lower_nth_time("hello WORLD YEAH (low, 20)"))
