@@ -24,9 +24,8 @@ else:
 
 with open(sys.argv[1], "r") as texts:
     for text in texts:
-        print(text.strip())
 
-        conveted = helper(text).strip()+"\n"
+        conveted_test = helper(text).strip()+"\n"
         
         with open(sys.argv[2], "a") as writer:
-            writer.write(conveted)
+            writer.write(conveted_test)
